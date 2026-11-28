@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from "react";
-import { supabase } from "C:/Users/icato/Documents/projects/RoboBeeSite/src/lib/LinkToDataBase.ts";
+import { supabase } from "../lib/LinkToDataBase";
+import type { useSubmit } from "react-router-dom";
 
 function LoginSignup() {
   const [mode, setMod] = useState<"signin" | "signup">("signin");
@@ -57,13 +58,77 @@ function LoginSignup() {
     setloading(false);
   }
   //div -caseta
+
   //form - caseta care colecteaza ceea ce ii introduce utilizatorul
   return (
-    <div className="min-h-screen bg-amber-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-amber-100 flex items-center justify-center p-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-white w-full max-w-sm rounded-2x1 shadow-lg p-8 flex flex-col gap-4"
-      ></form>
+        className="bg-amber-50 w-full max-w-sm rounded-2x1 shadow-lg p-8 flex flex-col gap-4"
+      >
+        <h1 className="text-3xl font-bold text amber-600 text-center">
+          RoboBee 🐝{" "}
+        </h1>
+        <p className=" text-center text-gray-500">
+          {mode === "signin" ? "Sign in to your account" : "Create new account"}
+        </p>
+
+        <input
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+        {error && <p className="text-red-600 text-sm">{error}</p>}
+        <button
+          type="submit"
+          disabled={loading}
+          className="bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-lg py-2 disabled:opacity-50"
+        >
+          {loading
+            ? "Please wait..."
+            : mode === "signin"
+              ? "Sign in"
+              : "Create account"}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setMod(mode == "signin" ? "signup" : "signin");
+            setError("");
+          }}
+          className="text-sm text-amber-700 hover:underline"
+        >
+          {mode === "signin"
+            ? "If you don't have an account, create one"
+            : "Already have an account? Sign in"}
+        </button>
+      </form>
     </div>
   );
 }
+
+export default LoginSignup;
+//min-h-screen (ca fundalul sa acopere tot ecranul)
+//bg-amber-50 (culoarea)
+//flex items-center justify center - centrare verticala si orizontala'
+//p-4 spatierea
+//<input/> este self closing tab
+//placeholder - arta un text, dintr-un box gol
+// onChange face ca inputul sa fie dinamic, sa se schimbe odata cu ce scrie user-ul
+//e. target value schimba starea/actualizeaza
+//rounded-lg - colturi rotunjite
+// px, py -spatierea interioara pe axele x si y
+//focus:ring-2 focus:ring-amber-400 deseneaza un contur extra
+//type="submit" - trimite raspunsul undeva mai deparete
+//daca sunt {} in cod asta inseamna ca e In javascript, nu text
+//disabled={loading} -> daca isi da load atunci butonul nu mai functioneaza
