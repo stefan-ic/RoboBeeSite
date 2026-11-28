@@ -29,31 +29,41 @@ function LoginSignup() {
       return;
     }
 
-    const email = `${CleanUsername}@robobee.app` //echivalent cu CleanUsername+'@robobee.app
-    
-    if(mode ==='signup') // verifica si tipul de date, nu doar valoarea
+    const email = `${CleanUsername}@robobee.app`; //echivalent cu CleanUsername+'@robobee.app
+
+    if (mode === "signup") // verifica si tipul de date, nu doar valoarea
     {
-      const {error}=await supabase.auth.signUp({ // asteapta bana baze de date raspunde
-      email,
-      password, // sunt "trantite asa" deaorece corespunde numele cu cel din baza de date. Js permite aceasta sintaxa
-      options:{data:{username:CleanUsername}}, //salveaza nu in baza de date ci intr-un json datele, ca apoi sa fie procesate in baza de date
-      })
-      if (error)
-      {
+      const { error } = await supabase.auth.signUp({
+        // asteapta bana baze de date raspunde
+        email,
+        password, // sunt "trantite asa" deaorece corespunde numele cu cel din baza de date. Js permite aceasta sintaxa
+        options: { data: { username: CleanUsername } }, //salveaza nu in baza de date ci intr-un json datele, ca apoi sa fie procesate in baza de date
+      });
+      if (error) {
         setError(
-          error.message.includes('already registered')
-            ?'This username is taken'
-            : error.message
-            
-
-        )
+          error.message.includes("already registered")
+            ? "This username is taken"
+            : error.message,
+          // am folosit ? : pt ca in set error sa se 'returneze' datele corespunzatoare
+        );
       }
-    } else
-    {
-      const{error}=await supabase.auth.SignInWithPassword({email.password})
-      if(error) setError('Wrong username or password')
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      if (error) setError("Wrong username or password");
     }
+    setloading(false);
   }
-
-  return;
+  //div -caseta
+  //form - caseta care colecteaza ceea ce ii introduce utilizatorul
+  return (
+    <div className="min-h-screen bg-amber-50 flex items-center justify-center p-4">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white w-full max-w-sm rounded-2x1 shadow-lg p-8 flex flex-col gap-4"
+      ></form>
+    </div>
+  );
 }
