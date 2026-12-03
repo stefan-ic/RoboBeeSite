@@ -1,13 +1,14 @@
 import { useState, type SubmitEvent } from "react";
 import { supabase } from "../lib/LinkToDataBase";
-import type { useSubmit } from "react-router-dom";
-
+// const - variabile care NU vor fi inlocuite cu altele
+//[a1,a2] a1- valoarea ; a2-functia care schimba acea valoarea
 function LoginSignup() {
   const [mode, setMod] = useState<"signin" | "signup">("signin");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setloading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false); // butonul de show/hide password
   // sunt valori care pot sa fie inlocuite, comform nevoii. cu exceptia primei si ultimei optiuni, care au doar 2 posibilitati
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -31,7 +32,7 @@ function LoginSignup() {
     }
 
     const email = `${CleanUsername}@robobee.app`; //echivalent cu CleanUsername+'@robobee.app
-
+    setloading(true);
     if (mode === "signup") // verifica si tipul de date, nu doar valoarea
     {
       const { error } = await supabase.auth.signUp({
@@ -64,9 +65,9 @@ function LoginSignup() {
     <div className="min-h-screen bg-amber-100 flex items-center justify-center p-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-amber-50 w-full max-w-sm rounded-2x1 shadow-lg p-8 flex flex-col gap-4"
+        className="bg-amber-50 w-full max-w-sm rounded-2xl shadow-lg p-8 flex flex-col gap-4"
       >
-        <h1 className="text-3xl font-bold text amber-600 text-center">
+        <h1 className="text-3xl font-bold text-amber-600 text-center">
           RoboBee 🐝{" "}
         </h1>
         <p className=" text-center text-gray-500">
@@ -80,14 +81,23 @@ function LoginSignup() {
           onChange={(e) => setUsername(e.target.value)}
           className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
         />
-
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
-        />
+        <div className="relative">
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-x1"
+          >
+            {showPassword ? "🔒" : "👀"}
+          </button>
+        </div>
         {error && <p className="text-red-600 text-sm">{error}</p>}
         <button
           type="submit"
@@ -103,7 +113,7 @@ function LoginSignup() {
         <button
           type="button"
           onClick={() => {
-            setMod(mode == "signin" ? "signup" : "signin");
+            setMod(mode === "signin" ? "signup" : "signin");
             setError("");
           }}
           className="text-sm text-amber-700 hover:underline"
@@ -116,7 +126,7 @@ function LoginSignup() {
     </div>
   );
 }
-
+//SHA-256 // to add
 export default LoginSignup;
 //min-h-screen (ca fundalul sa acopere tot ecranul)
 //bg-amber-50 (culoarea)
@@ -132,3 +142,7 @@ export default LoginSignup;
 //type="submit" - trimite raspunsul undeva mai deparete
 //daca sunt {} in cod asta inseamna ca e In javascript, nu text
 //disabled={loading} -> daca isi da load atunci butonul nu mai functioneaza
+//div className="relative"  - e punctul de referinta. Va fi aceasta cutie punctul de reper, nu pagina
+//w-full-ocupa tot div-ul
+//pr-padding right
+//  onChange={(e) => setPassword(e.target.value)} - este un arrow function, o scriere mai simpla a unei functii(sintaxa) acel (e) are rolul de a salva
