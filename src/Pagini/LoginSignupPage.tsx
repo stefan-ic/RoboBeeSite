@@ -9,6 +9,7 @@ function LoginSignup() {
   const [error, setError] = useState("");
   const [loading, setloading] = useState(false);
   const [showPassword, setShowPassword] = useState(false); // butonul de show/hide password
+  const [confirmPassword, setConfirmPassword] = useState("");
   // sunt valori care pot sa fie inlocuite, comform nevoii. cu exceptia primei si ultimei optiuni, care au doar 2 posibilitati
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -30,7 +31,10 @@ function LoginSignup() {
       setError("Password must have at least 8 characters");
       return;
     }
-
+    if (mode === "signup" && password !== confirmPassword) {
+      setError("Passwords do not match");
+      return;
+    }
     const email = `${CleanUsername}@robobee.app`; //echivalent cu CleanUsername+'@robobee.app
     setloading(true);
     if (mode === "signup") // verifica si tipul de date, nu doar valoarea
@@ -98,6 +102,17 @@ function LoginSignup() {
             {showPassword ? "🔒" : "👀"}
           </button>
         </div>
+
+        {mode === "signup" && (
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Confirm password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+        )}
+
         {error && <p className="text-red-600 text-sm">{error}</p>}
         <button
           type="submit"
@@ -146,3 +161,4 @@ export default LoginSignup;
 //w-full-ocupa tot div-ul
 //pr-padding right
 //  onChange={(e) => setPassword(e.target.value)} - este un arrow function, o scriere mai simpla a unei functii(sintaxa) acel (e) are rolul de a salva
+// in react && inseamna 'atunci' (la if-uri)
