@@ -130,6 +130,7 @@ function LoginSignup() {
           onClick={() => {
             setMod(mode === "signin" ? "signup" : "signin");
             setError("");
+            setConfirmPassword("");
           }}
           className="text-sm text-amber-700 hover:underline"
         >
